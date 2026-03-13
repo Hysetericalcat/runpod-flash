@@ -1,0 +1,1 @@
+RUNPOD_URL = https://api.runpod.ai/v2/m4zaqowg7ztogr/run
