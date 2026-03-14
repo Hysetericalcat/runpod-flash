@@ -6,9 +6,9 @@ from runpod_flash import Endpoint, GpuType
 
 # Endpoint (capital E) and GpuType enum, not a string
 @Endpoint(
-    name="glm-ocr-v2",
+    name="glm-ocr-v5",
     gpu=GpuType.ANY,
-    workers=(0, 3),  # tuple not list
+    workers=(0,3),  # tuple not list
     dependencies=[
         "torch",
         "torchvision",          # fixes the error you just hit
@@ -70,22 +70,4 @@ async def OCR(imageBase64: str, prompt: str):  # params directly, not request ob
 
     return {"text": output_text}
 
-
-async def main():
-    # Load a test image and convert to base64
-    image_path = "test.png"  # replace with your image path
-    image_bytes = Path(image_path).read_bytes()
-    image_base64 = base64.b64encode(image_bytes).decode("utf-8")
-
-    print(f"Sending image: {image_path}")
-    print("Running OCR...")
-
-    result = await OCR(
-        imageBase64=image_base64,
-        prompt="Table Recognition:"
-    )
-
-    print("Result:")
-    print(result["text"])
-
-asyncio.run(main())
+#flash commands doesn't looks for endpoints but .py file
